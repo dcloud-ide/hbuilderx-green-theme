@@ -1,6 +1,6 @@
 # HBuilderX Green Theme
 
-这是一个 Visual Studio Code 深色主题插件的基础项目，主题名称为 `HBuilderX Green`。
+这是一个 Visual Studio Code 浅色主题插件的基础项目，主题名称为 `HBuilderX Green`。
 
 ## 本地预览
 

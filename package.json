@@ -1,7 +1,7 @@
 {
   "name": "hbuilderx-green-theme",
   "displayName": "HBuilderX Green Theme",
-  "description": "A green dark theme for Visual Studio Code.",
+  "description": "A green light theme for Visual Studio Code.",
   "version": "0.0.1",
   "publisher": "local-theme",
   "engines": {
@@ -14,7 +14,7 @@
     "themes": [
       {
         "label": "HBuilderX Green",
-        "uiTheme": "vs-dark",
+        "uiTheme": "vs",
         "path": "./themes/hbuilderx-green-color-theme.json"
       }
     ]

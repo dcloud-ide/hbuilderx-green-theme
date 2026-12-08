@@ -1,5 +1,6 @@
 node_modules/
 .hbuilderv/uni-agent/
+dist/
 *.vsix
 .vscode-test/
 .DS_Store

@@ -20,7 +20,7 @@
     ]
   },
   "scripts": {
-    "package": "vsce package",
+    "package": "vsce package --out dist --allow-missing-repository --no-rewrite-relative-links",
     "publish": "vsce publish"
   },
   "devDependencies": {

@@ -1,31 +1,33 @@
+English | [简体中文](README.zh-cn.md)
+
 # HBuilderX Green Theme
 
-这是一个 Visual Studio Code 浅色主题插件的基础项目，主题名称为 `HBuilderX Green`。
+A light green color theme for Visual Studio Code named `HBuilderX Green`.
 
-## 本地预览
+## Local Preview
 
-1. 使用 HBuilderV 或 VS Code 打开当前项目目录。
-2. 按 `F5` 启动 Extension Development Host。
-3. 在新窗口中打开命令面板，执行 `Preferences: Color Theme`。
-4. 选择 `HBuilderX Green`。
+1. Open this project in HBuilderV or VS Code.
+2. Press `F5` to launch the Extension Development Host.
+3. In the new window, open the command palette and run `Preferences: Color Theme`.
+4. Select `HBuilderX Green`.
 
-安装插件后，也可以在当前窗口的颜色主题选择器中选择 `HBuilderX Green`。
+After installing the extension, you can also select `HBuilderX Green` from the color theme picker in the current window.
 
-在 HBuilderV 中，如果编辑区已经是米色，但标题栏也是米色、活动标签偏灰，打开设置，搜索 `workbench.experimental.modernUI` 并关闭，即可显示绿柔的近白标题栏和绿色标签。[工作台截图对比](docs/workbench-comparison.png) · [同一份 .uvue 的语法配色对比](docs/uvue-comparison.png)
+In HBuilderV, if the editor is already beige but the title bar is also beige and the active tab is grey, open Settings, search for `workbench.experimental.modernUI` and turn it off to get the soft near-white title bar and green tabs. [Workbench comparison](docs/workbench-comparison.png) · [Syntax comparison of the same .uvue](docs/uvue-comparison.png)
 
-## 项目结构
+## Project Structure
 
-- `package.json` 定义插件元数据和主题贡献点。
-- `themes/hbuilderx-green-color-theme.json` 定义界面颜色与语法高亮颜色。
-- `.vscode/launch.json` 提供主题插件的本地调试配置。
+- `package.json` defines the extension metadata and theme contribution.
+- `themes/hbuilderx-green-color-theme.json` defines workbench colors and syntax highlighting colors.
+- `.vscode/launch.json` provides local debugging configurations for the theme extension.
 
-## 打包
+## Packaging
 
-安装依赖后，可以使用以下命令生成 VSIX 安装包。
+After installing dependencies, generate the VSIX package with:
 
 ```bash
 npm install
 npm run package
 ```
 
-发布到 Visual Studio Marketplace 前，需要在 `package.json` 中设置自己的 `publisher`，并完成对应的发布配置。
+Before publishing to the Visual Studio Marketplace, set your own `publisher` in `package.json` and finish the corresponding publishing configuration.

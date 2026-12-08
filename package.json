@@ -1,8 +1,8 @@
 {
   "name": "hbuilderx-green-theme",
-  "displayName": "HBuilderX Green Theme",
-  "description": "A green light theme for Visual Studio Code.",
-  "version": "0.0.1",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.0.2",
   "publisher": "local-theme",
   "engines": {
     "vscode": "^1.85.0"

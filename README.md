@@ -4,12 +4,14 @@
 
 ## 本地预览
 
-1. 使用 VS Code 打开当前项目目录。
+1. 使用 HBuilderV 或 VS Code 打开当前项目目录。
 2. 按 `F5` 启动 Extension Development Host。
 3. 在新窗口中打开命令面板，执行 `Preferences: Color Theme`。
 4. 选择 `HBuilderX Green`。
 
-也可以直接在当前 VS Code 窗口中打开颜色主题选择器，搜索并选择 `HBuilderX Green`。
+安装插件后，也可以在当前窗口的颜色主题选择器中选择 `HBuilderX Green`。
+
+在 HBuilderV 中，如果编辑区已经是米色，但标题栏也是米色、活动标签偏灰，打开设置，搜索 `workbench.experimental.modernUI` 并关闭，即可显示绿柔的近白标题栏和绿色标签。[工作台截图对比](docs/workbench-comparison.png) · [同一份 .uvue 的语法配色对比](docs/uvue-comparison.png)
 
 ## 项目结构
 

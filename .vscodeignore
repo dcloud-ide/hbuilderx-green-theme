@@ -1,5 +1,6 @@
 .gitignore
 .vscode/**
 .vscode-test/**
+.hbuilderv/**
 node_modules/**
 *.map

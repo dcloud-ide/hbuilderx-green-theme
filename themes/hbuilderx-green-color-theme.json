@@ -82,6 +82,7 @@
     "activityBar.foreground": "#41A863",
     "activityBar.inactiveForeground": "#787468",
     "activityBar.activeBorder": "#41A863",
+    "activityBar.border": "#D8CA9E",
     "activityBarBadge.background": "#41A863",
     "activityBarBadge.foreground": "#FFFFFF",
     "statusBar.background": "#FFFDF4",

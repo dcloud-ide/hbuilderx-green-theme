@@ -2,7 +2,7 @@
   "name": "hbuilderx-green-theme",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "local-theme",
   "icon": "icons/icon.png",
   "engines": {

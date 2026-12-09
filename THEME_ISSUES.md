@@ -108,3 +108,37 @@ HBuilderV 升级或重装后宿主文件会被覆盖，补丁需要重新应用�
 1. 应用补丁后重新加载 HBuilderV 窗口。
 2. 标题栏 AI 图标（机器人头加 AI 字样）显示为 `#41A863`。
 3. 悬停背景跟随 `toolbar.hoverBackground`（当前为半透明深色 `#0000001A`）。
+
+## Modern UI 标题栏与标签底色
+
+### 定位
+
+开启 `workbench.experimental.modernUI` 后，`.part.titlebar`、`.part.statusbar`、`.part.activitybar` 的底色，以及 `.tab.active` 活动标签的底色。
+
+### 实现来源
+
+- HBuilderV 5.39（VS Code 1.129.1）的 Modern UI 由宿主类名加固定 CSS 实现：
+  - `.monaco-workbench.floating-panels>.monaco-grid-view{background-color:var(--vscode-editor-background)}` 提供工作台底层背景，标题栏透明后透出的就是它。
+  - `.monaco-workbench.floating-panels .part.activitybar,.monaco-workbench.floating-panels .part.statusbar,.monaco-workbench.floating-panels .part.titlebar{background-color:transparent!important;border-color:transparent!important}` 强制三栏透明，带 `!important`，主题无法让其恢复不透明。
+  - `.style-override .part.editor .tabs-container>.tab.active{background-color:color-mix(in srgb,var(--vscode-foreground) 18%,transparent)!important}` 绘制活动标签，浅色主题下由更具体的 `.style-override.monaco-workbench.vs` 变体取 10%。
+- 该版本没有注册任何 Modern UI 专用颜色键（`modernUI.*`、`surface.*`、`modernTab.*`、`modernEditorTab.*`、`modernActivityBar.*`、`modernSideBar.*`、`statusBar.inactiveBackground` 等在 `workbench.desktop.main.js` 中均不存在）。
+- 主题 `colors` 只生成 CSS 变量，无法覆盖带 `!important` 的宿主规则。
+
+### 现状与方案
+
+- 主题层无解：开启 Modern UI 后标题栏和状态栏显示 `editor.background` 米色 `#FFFAE8`，活动标签显示前景色叠加的 `#EBE9D8`，主题绿 `#41A863` 不生效，与 HBuilderX 绿柔的预期不符。
+- 官方后续版本（vscode 仓库 `src/vs/workbench/contrib/modernUI/README.md` 的 "Modern UI theming"）已把这套实现改为标准颜色主题系统，注册了 `modernUI.shellBackground`（默认回退 `titleBar.activeBackground`）等键，主题可以用颜色键适配。等 HBuilderV 升级到这些版本后优先用颜色键，不再需要关闭该设置。
+- 现在若要用宿主补丁修正（以下规则未在本项目实测，仅供了解），可向 `workbench.desktop.main.css` 末尾追加：
+
+```css
+.monaco-workbench.floating-panels>.monaco-grid-view{background-color:var(--vscode-titleBar-activeBackground)}
+.style-override.monaco-workbench.vs .part.editor .tabs-container>.tab.active{background-color:#41A863!important;color:#FFFFFF!important}
+```
+
+  第一段把底层背景改为标题栏色，标题栏、状态栏随之一同取 `#FFFEFA`；第二段用同等特异性、后出现的方式覆盖浅色主题的活动标签 `color-mix` 规则。宿主升级或重装会覆盖补丁，需要重新追加。
+
+### 验证方式
+
+1. 应用补丁后重新加载 HBuilderV 窗口。
+2. 标题栏拖拽区取色为 `#FFFEFA`，活动标签为 `#41A863`。
+3. 关闭 `workbench.experimental.modernUI` 后行为不变。

@@ -31,7 +31,7 @@ HBuilderV 的自定义标题栏在关闭 `workbench.experimental.modernUI` 时�
 
 `titlebar-drag-region` 自身透明，通过父级显示背景。最小化、最大化和关闭按钮共用标题栏底色，悬停效果由宿主 CSS 绘制。
 
-Windows 实测中，两次都选中了工作区里的 `HBuilderX Green`。开启 Modern UI 时，工作台带有 `floating-panels` 和 `style-override` 类。此时 `.part.titlebar` 和 `.part.statusbar` 背景透明，露出下层的 `editor.background`。活动标签则使用半透明前景色叠在标签栏上。即便 `--vscode-titleBar-activeBackground` 已经是 `#FFFEFA`，拖拽区的像素仍然是 `#FFFAE8`。在设置中关闭 `workbench.experimental.modernUI` 即可恢复主题底色。
+Windows 实测中，两次都选中了工作区里的 `HBuilderX Green`。开启 `workbench.experimental.modernUI` 时，工作台带有 `floating-panels` 和 `style-override` 类，宿主 CSS 强制 `.part.titlebar` 和 `.part.statusbar` 背景透明（`!important`），露出下层 `.monaco-grid-view` 上的 `editor.background`；活动标签由 `foreground` 的半透明叠加绘制。即便 `--vscode-titleBar-activeBackground` 已经是 `#FFFEFA`，拖拽区的像素仍然是 `#FFFAE8`。HBuilderV 5.39 的 Modern UI 没有注册专用颜色键，主题无法覆盖这些宿主规则，详见 [Modern UI 颜色键](#modern-ui-颜色键)。在设置中关闭 `workbench.experimental.modernUI` 即可恢复主题底色。
 
 | 窗口取色位置 | HBuilderX 绿柔 | HBuilderV 开启 Modern UI | HBuilderV 关闭 Modern UI |
 | --- | --- | --- | --- |
@@ -54,6 +54,28 @@ Windows 实测中，两次都选中了工作区里的 `HBuilderX Green`。开启
   "menubar.selectionBorder": "#00000000"
 }
 ```
+
+## Modern UI 颜色键
+
+HBuilderV 5.39 基于 VS Code 1.129.1。该版本的 Modern UI 只加类名和 CSS，没有注册专用颜色键（在 `workbench.desktop.main.js` 中搜索 `modernUI.shellBackground`、`surface.background`、`modernTab.activeBackground`、`modernEditorTab.activeBackground`、`modernPanel.border`、`modernActivityBar.background`、`modernSideBar.background`、`editorGroupHeader.connectedTabsBackground`、`statusBar.inactiveBackground` 均为 0 处）。标题栏、状态栏和标签的底色由宿主 CSS 固定：
+
+```css
+.monaco-workbench.floating-panels>.monaco-grid-view{background-color:var(--vscode-editor-background)}
+.monaco-workbench.floating-panels .part.activitybar,.monaco-workbench.floating-panels .part.statusbar,.monaco-workbench.floating-panels .part.titlebar{background-color:transparent!important;border-color:transparent!important}
+.style-override .part.editor .tabs-container>.tab.active{background-color:color-mix(in srgb,var(--vscode-foreground) 18%,transparent)!important}
+```
+
+其中活动标签在浅色主题下由更具体的 `.style-override.monaco-workbench.vs` 规则取 `foreground` 10% 的 `color-mix`，与实测的 `#EBE9D8` 吻合。这些规则带 `!important` 或写在宿主样式表内部，主题的 `colors` 只能生成 CSS 变量，无法覆盖。
+
+VS Code 官方后来把这套实现改成了标准颜色主题系统，在 `src/vs/workbench/contrib/modernUI/README.md`（Modern UI theming）中列出了主题作者可用的键：
+
+- `modernUI.shellBackground`（默认 `titleBar.activeBackground`）和 `modernUI.inactiveShellBackground`（默认 `titleBar.inactiveBackground`）控制浮动面板四周 shell 的背景；标题栏本身继续使用 `titleBar.*`。
+- `surface.background` / `surface.foreground` / `surface.border` 提供面板框架的共享底色、前景和边框，`editor.border`、`modernPanel.border`、`modernActivityBar.border`、`modernSideBar.border` 分区域覆盖。
+- `modernTab.*` / `modernEditorTab.*` 覆盖活动、悬停标签的底色、前景和操作按钮背景；`editorGroupHeader.connectedTabsBackground` 控制 connected 标签条底色（默认等于 `editorGroupHeader.tabsBackground`）。
+- `modernActivityBar.*` / `modernActivityBarItem.*` 控制活动栏，`modernSideBar.background` / `.foreground` / `.border` 控制两侧侧栏。
+- `statusBar.inactiveBackground` 控制非活动窗口状态栏，未设置时保持 `statusBar.background`。
+
+在 5.39 上写入这些键不会报错，但会被宿主忽略。等 HBuilderV 升级到注册这些键的版本后，本主题可以添加 `modernUI.shellBackground` 等适配值，届时不再需要关闭该设置。
 
 ## 颜色映射
 

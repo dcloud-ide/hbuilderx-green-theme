@@ -4,3 +4,5 @@
 .hbuilderv/**
 node_modules/**
 *.map
+icons/hbuilder.ico
+icons/wizard_icon@2x.png

@@ -8,12 +8,12 @@ HBuilderX 原生版本使用 Qt、Scintilla 和 QSS。HBuilderX 的颜色键可�
 
 ## HBuilderX 颜色来源
 
-HBuilderX 绿柔主题由以下资源共同组成。
+HBuilderX 绿柔主题由以下资源共同组成。HBuilderX 5.x 的编辑器使用 Monaco 渲染，语法色以 `light_defaults.json` 的 `tokenColors` 为准（Markdown 标题为 `#154431` 等绿色系，已用安装版实测截图确认），旧版 Scintilla 的 `Default.xml` 不再参与编辑器渲染，仅保留作历史参考。
 
-- `<HBuilderX源码目录>/HBuilder/resources/themes/default.xml` 提供工作台基础颜色。
-- `<HBuilderX源码目录>/Install/root/global/plugins/theme-default/themes/light_defaults.json` 提供默认主题颜色，并覆盖 `default.xml` 中的同名键。
-- `<HBuilderX源码目录>/Install/root/global/plugins/theme-default/themes/default/Default.xml` 提供 Scintilla 语言语法颜色。
-- `<HBuilderX源码目录>/HBuilder/resources/themes/default.qss` 和 `theme-frameless.qss` 消费 Qt 专用颜色键。
+- `<HBuilderX安装目录>/plugins/theme-default/themes/default.xml` 提供工作台基础颜色。
+- `<HBuilderX安装目录>/plugins/theme-default/themes/light_defaults.json` 提供编辑器语法色（`tokenColors`）。
+- `<HBuilderX安装目录>/plugins/theme-default/themes/default/Default.xml` 是旧版 Scintilla 语言样式。
+- `<HBuilderX安装目录>/plugins/theme-default/themes/default.qss` 和 `theme-frameless.qss` 消费 Qt 专用颜色键。
 
 HBuilderX 的最终颜色合并顺序是先加载 `default.xml`，再用主题 JSON 的 `colors` 覆盖同名键。主题 JSON 中重复出现的颜色键以最终值为准。
 
@@ -79,9 +79,15 @@ Windows 实测中，两次都选中了工作区里的 `HBuilderX Green`。开启
 | `editor.hyperlink` | `editorLink.activeForeground` | 键名映射 |
 | `editor.indicator.sameword` | `editor.wordHighlightBorder` | 视觉近似 |
 
-项目树普通文字取 `list.foreground` 的 `#46433C`，在 HBuilderV 中写入 `sideBar.foreground`。Qt 的 `QTreeView::item:selected:!active` 仍使用绿色，因此失焦选中行也用 `#41A863`。侧栏分隔线为 `#D8CA9E`，标签栏与编辑区之间则同为米色。编辑器垂直滚动条在参考截图中的手柄底色为 `#F1E5C3`，HBuilderV 的 `scrollbarSlider.background` 同时影响其他滚动条。
+项目树普通文字取 `list.foreground` 的 `#46433C`，在 HBuilderV 中写入 `sideBar.foreground`。Qt 的 `QTreeView::item:selected:!active` 仍使用绿色，因此失焦选中行也用 `#41A863`。侧栏分隔线为 `#D8CA9E`，标签栏与编辑区之间则同为米色。编辑器滚动条此前照搬参考截图的不透明手柄底色 `#F1E5C3`，HBuilderV 的 `scrollbarSlider.background` 同时影响其他滚动条和 minimap，实色会显示为实心块。改为 `#CFB56A` 加透明度：默认 40%（`#CFB56A66`），悬停与拖动 70%（`#CFB56AB3`）。`minimapSlider.*` 因金色在缩略图上偏深，改用中性灰，颜色取主题阴影灰 `#B4B4B4`：默认 40%（`#B4B4B466`），悬停与拖动 70%（`#B4B4B4B3`）。
 
 标签悬停色取 `light_defaults.json` 的最终值 `#DAEACE`。Qt 的非活动编辑器组用 `#79C18A` 绘制该组的选中标签，对应 `tab.unfocusedActiveBackground`。HBuilderV 加载工作台颜色时需要十六进制字符串，原来的 `rgba(...)` 导致标签悬停色和终端选区色均被解析为 `#FF0000`。终端的 40% 不透明度用 `#BCD68D66` 表示。
+
+拖放遮罩 `editorGroup.dropBackground` 照搬 HBuilderX 的不透明 `#41A863`，在 HBuilderV 中拖动文件或文件夹时会铺满整个编辑区、遮住全部内容。改为 `#41A8632E`（约 18% 不透明度，与 VS Code 浅色主题的拖放提示强度一致）。
+
+编辑器悬浮与校验提示弹窗背景按实拍取色从 `#FFFFFF` 改为 `#FFFCF2`，与 HBuilderX 的米白弹窗一致；该键同时影响工作台 tooltip 的底色。
+
+弹窗中"查看问题""快速修复"等操作链接的颜色由 `textLink.foreground` 控制（宿主 CSS 里 `.monaco-hover .hover-row.status-bar .actions .action-container a`、`.monaco-link`、`.monaco-hover a` 均绑定 `--vscode-textLink-foreground`）。原值 `#0D1171` 偏近黑蓝，改为标准链接蓝 `#006AB1`；`textLink.activeForeground` 由绿色 `#26A95E` 同步为同一蓝色，编辑器内链接 `editorLink.activeForeground` 也一并改为 `#006AB1`。
 
 ## Vue 编辑器实拍
 
@@ -129,6 +135,69 @@ HBuilderX 的条件编译高亮使用 `comment.conditional.*` scope，HBuilderV 
 如果需要像素级复刻这些部分，需要修改 HBuilderV 工作台，增加颜色注册项并让窗口控件 CSS 使用这些变量。单独的主题扩展无法覆盖宿主中固定的 CSS。
 
 状态栏 DCloud 账户项和标题栏 uni-agent AI 图标的宿主补丁方法见 [THEME_ISSUES.md](THEME_ISSUES.md)。
+
+## 双端对比流程
+
+使用同一测试项目，在 HBuilderX 原生版和 HBuilderV 沙盒扩展宿主中逐文件对比颜色。
+
+### 测试项目
+
+`<测试项目目录>/Uniappx-Theme` 是 uni-app x 测试项目，覆盖模板、UTS、样式和 Markdown 语法：`pages/index/index.uvue`、`components/theme-card/theme-card.uvue`、`utils/color-utils.uts`、`styles/global.css`、`styles/theme.scss`、`App.uvue`、`main.uts`、`pages.json`、`manifest.json`、`index.html`、`README.md`。
+
+### 启动方式
+
+HBuilderX 原生版直接打开测试项目：
+
+```powershell
+& "<HBuilderX安装目录>/HBuilderX.exe" "<测试项目目录>/Uniappx-Theme"
+```
+
+HBuilderV 使用独立 user-data-dir 启动沙盒扩展宿主，并预置主题：
+
+```json
+// <测试项目目录>/hbuilderv-theme-sandbox/User/settings.json
+{
+  "workbench.colorTheme": "HBuilderX Green",
+  "workbench.startupEditor": "none",
+  "window.restoreWindows": "none"
+}
+```
+
+```powershell
+& "<HBuilderV安装目录>/bin/cli.cmd" --extensionDevelopmentPath "<主题插件目录>" --user-data-dir "<测试项目目录>/hbuilderv-theme-sandbox" "<测试项目目录>/Uniappx-Theme"
+```
+
+### 对比方法
+
+1. 两端分别打开同一文件，滚动到相同位置。
+2. 截屏后从空白处取色，避开图标、文字和抗锯齿边缘，对比背景、前景、关键字、字符串、注释、数字、标签、属性等颜色值。
+3. Scintilla 与 Monaco 的字体、行高、缩进不同，只能对比颜色值，不能逐像素对齐。
+4. 差异项回写主题文件后重新加载宿主复查。
+
+## 批量语法验证
+
+使用 `vscode-textmate` 离线加载 HBuilderV 内置语法（`source.uts`、`text.html.vue`、`source.css`、`source.css.scss`、`text.html.markdown`、`source.json`）和本主题的 `tokenColors`，对 `Uniappx-Theme` 测试项目的 8 个文件逐行 tokenize 并匹配颜色，全程不操作 UI。验证文件：`main.uts`、`pages/index/index.uvue`、`components/theme-card/theme-card.uvue`、`App.uvue`、`styles/global.css`、`styles/theme.scss`、`README.md`、`pages.json`。
+
+主题已按 HBuilderX 5.42 的 `light_defaults.json` 整体对齐：
+
+| scope | 主题值 | 原值 |
+| --- | --- | --- |
+| `keyword` / `storage` / 运算符 | `#859900` | `#577909` |
+| `constant.numeric` | `#D33682` | `#9B3AFF` |
+| `string.regexp` | `#D30102` | `#CF5628` |
+| `comment` | `#93A1A1` 斜体 | `#95A3AB` |
+| `entity.name.class` / `entity.name.type` | `#268BD2` 非斜体 | `#364BC0` 斜体 |
+| `support.type` / `support.class` | `#3C7A03` | `#364BC0` |
+| `constant.language` / `boolean` | `#B58900` | `#9B1CEB` |
+| `constant.other` | `#CB4B16` | `#9B1CEB` |
+| `variable.language` | `#268BD2` | `#364BC0` |
+| `entity.name.tag` / 标签括号 | `#2367C7` | `#2369B6` / `#808040` |
+| `text.html.markdown` 正文 | `#373224` | `#3E4B53` |
+| `punctuation` | 删除全局规则 | 标点回退默认 `#3E4B53`，Markdown `#` 号跟随标题级别色 |
+
+UTS 专属规则：变量和属性名 `#3E4B53`，标点 `#3E4B53`，字符串引号 `#248C85`，`storage.type.ts` 为 `#859900`，函数名 `#AE7A00`，类型名 `#268BD2` 非斜体。
+
+验证结果：README、pages.json、CSS、SCSS、uvue 的 token 颜色与 HBuilderX 5.42 截图一致（Markdown 标题绿色、行内代码洋红、引用粉紫斜体等）。
 
 ## 验证方式
 

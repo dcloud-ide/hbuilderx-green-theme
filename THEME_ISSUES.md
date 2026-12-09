@@ -2,6 +2,8 @@
 
 记录无法通过主题文件的 `colors` 和 `tokenColors` 单独解决、需要宿主补丁的问题。
 
+**以下内容仅为记录，不在本项目中实施宿主补丁。** 本项目是主题插件，宿主文件（`resources/app/**`）不修改；这里保留现状分析和可选的宿主修改方案，供了解限制或向宿主团队反馈。
+
 ## 状态栏 DCloud 账户项
 
 ### 定位
@@ -41,6 +43,44 @@
 2. 状态栏左侧账户项的图标和账号名显示为 `#41A863`。
 3. 其他状态栏项颜色保持 `statusBar.foreground` 的 `#6B644D`。
 
+## 标签关闭按钮
+
+### 定位
+
+编辑器标签卡右侧的关闭按钮（×），DOM 为 `.tabs-container>.tab>.tab-actions .action-label`。
+
+### 实现来源
+
+- × 图标颜色由 `.tab` 的 `color` 继承（`tab.activeForeground` / `tab.inactiveForeground`），VS Code 颜色注册表中没有独立的关闭按钮颜色键，主题无法单独改 × 的颜色，改 `tab.activeForeground` 会连标签文字一起改。
+- 显示逻辑由宿主 CSS 的 `opacity` 控制：非活动标签默认 `opacity: 0`，活动标签、悬浮标签和脏文件为 `opacity: 1`。
+- 悬浮到 × 时，宿主两条通用规则同时生效：`.monaco-workbench .monaco-action-bar:not(.vertical) .action-label:not(.disabled):hover` 垫一个圆角底块（颜色取自 `toolbar.hoverBackground`），`.monaco-action-bar:not(.vertical) .action-item .action-label:hover:not(.disabled)` 再叠加 1px 虚线框（颜色取自 `toolbar.hoverOutline`）。活动标签的绿底上底块原本为米色 `#FFFAE8`、与白色的 ×（`tab.activeForeground`）对比度接近 0，导致悬浮时看不清；本版本宿主 CSS 中 `tab.hoverBackground`（#DAEACE）没有任何使用。
+- 主题侧现状：`toolbar.hoverBackground` 为半透明深色 `#0000001A`（曾试改全透明 `#00000000`，效果不佳已回退）。活动标签上悬浮块为深一档的绿色、白色 × 清晰可辨；该键是全局键，状态栏、工具栏、标题栏 AI 按钮等所有悬浮块会同步变化。
+
+### 宿主 CSS 补丁
+
+活动标签和非活动标签分开处理：× 默认与各自标签的背景同色（视觉不可见），只有悬浮到标签卡时变色显示，悬浮到 × 本身不额外改变样式：
+
+```css
+/* 活动标签：× 融入绿色背景，悬浮标签时变白 */
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab.active>.tab-actions .action-label{color:#41A863!important;opacity:1!important}
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab.active:hover>.tab-actions .action-label{color:#FFFFFF!important}
+/* 非活动标签：× 融入米色背景，悬浮标签时显示绿色 */
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab:not(.active)>.tab-actions .action-label{color:#FFFAE8!important;opacity:1!important}
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab:not(.active):hover>.tab-actions .action-label{color:#41A863!important}
+/* × 不显示额外底色和轮廓，只显示图标本身 */
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab>.tab-actions .action-label,
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab>.tab-actions .action-label:hover{background-color:transparent!important;outline:none!important}
+```
+
+HBuilderV 升级或重装后需要重新应用。
+
+### 验证方式
+
+1. 应用补丁后重新加载窗口。
+2. 活动标签的 × 与绿色背景融为一体。
+3. 非活动标签的 × 显示为绿色。
+4. 悬浮到 × 上时颜色和背景都不变化。
+
 ## 标题栏 uni-agent AI 图标
 
 ### 定位
@@ -52,7 +92,7 @@
 - 宿主 CSS 位于 `resources/app/out/vs/workbench/workbench.desktop.main.css`。`.open-uni-agent-titlebar-icon` 通过 `background: url("../../media/ai-button-icon-light.svg") center / contain no-repeat` 渲染。
 - 浅色主题使用 `resources/app/out/media/ai-button-icon-light.svg`，深色主题（`.vs-dark`、`.hc-black`）切换为 `ai-button-icon-dark.svg`。
 - SVG 内的 `fill` 和 `stroke` 全部写死：浅色版为 `#424242`，深色版为 `#CCCCCC`。它不是 `currentColor`，也不经过任何主题颜色变量，所以主题扩展的颜色键无法改变图标颜色。
-- 按钮容器本身已主题化：悬停背景用 `toolbar.hoverBackground`，按下背景用 `toolbar.activeBackground`，悬停轮廓用 `toolbar.hoverOutline`，这些在主题中已有对应值。
+- 按钮容器本身已主题化：悬停背景用 `toolbar.hoverBackground`（当前为半透明深色 `#0000001A`），悬停轮廓用 `toolbar.hoverOutline`（1px 虚线），按下背景用 `toolbar.activeBackground`，这些在主题中已有对应值。
 
 ### 单点染色补丁
 
@@ -67,4 +107,4 @@ HBuilderV 升级或重装后宿主文件会被覆盖，补丁需要重新应用�
 
 1. 应用补丁后重新加载 HBuilderV 窗口。
 2. 标题栏 AI 图标（机器人头加 AI 字样）显示为 `#41A863`。
-3. 悬停背景保持 `toolbar.hoverBackground` 的 `#FFFAE8`。
+3. 悬停背景跟随 `toolbar.hoverBackground`（当前为半透明深色 `#0000001A`）。

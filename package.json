@@ -2,14 +2,31 @@
   "name": "hbuilderx-green-theme",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "1.0.1",
-  "publisher": "local-theme",
+  "version": "1.0.2",
+  "author": "dcloud-ide",
+  "publisher": "dcloud-ide",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dcloud-ide/hbuilderx-green-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dcloud-ide/hbuilderx-green-theme/issues"
+  },
+  "homepage": "https://github.com/dcloud-ide/hbuilderx-green-theme#readme",
   "icon": "icons/icon.png",
   "engines": {
     "vscode": "^1.85.0"
   },
   "categories": [
     "Themes"
+  ],
+  "keywords": [
+    "hbuilderx",
+    "theme",
+    "green",
+    "light-theme",
+    "color-theme"
   ],
   "contributes": {
     "themes": [
@@ -21,7 +38,7 @@
     ]
   },
   "scripts": {
-    "package": "vsce package --out dist --allow-missing-repository --no-rewrite-relative-links",
+    "package": "vsce package --out dist",
     "publish": "vsce publish"
   },
   "devDependencies": {

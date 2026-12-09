@@ -1,33 +1,40 @@
-English | [简体中文](README.zh-cn.md)
-
 # HBuilderX Green Theme
 
-A light green color theme for Visual Studio Code named `HBuilderX Green`.
+English | [中文](README.zh-cn.md)
 
-## Local Preview
+The HBuilderX "Green" light theme for VS Code / HBuilderV. Workbench colors and syntax highlighting are aligned with the built-in HBuilderX green theme: a beige editor, a green accent, and a near-white workbench frame.
 
-1. Open this project in HBuilderV or VS Code.
-2. Press `F5` to launch the Extension Development Host.
-3. In the new window, open the command palette and run `Preferences: Color Theme`.
-4. Select `HBuilderX Green`.
+## Usage
 
-After installing the extension, you can also select `HBuilderX Green` from the color theme picker in the current window.
+- After installing, select `HBuilderX Green` in the color theme picker (run `Preferences: Color Theme` from the command palette)
+- In HBuilderV, turning off `workbench.experimental.modernUI` is recommended: with it off, the title bar is the soft near-white and active tabs use the green style; with it on, the title bar and status bar show the editor background instead, which does not match HBuilderX
+- Color-only theme: it changes no editor behavior or settings; disabling it immediately restores your previous colors
 
-In HBuilderV, if the editor is already beige but the title bar is also beige and the active tab is grey, open Settings, search for `workbench.experimental.modernUI` and turn it off to get the soft near-white title bar and green tabs. [Workbench comparison](docs/workbench-comparison.png) · [Syntax comparison of the same .uvue](docs/uvue-comparison.png)
+## Color Philosophy
 
-## Project Structure
+- A beige editor with dark slate text for long, comfortable sessions
+- One green accent: buttons, the active activity bar item, text links, and the active tab's bottom indicator
+- A near-white workbench frame: title bar and status bar, layered subtly against the editor
+- Syntax highlighting matches the HBuilderX green theme across template, script, and CSS (see comparisons below)
 
-- `package.json` defines the extension metadata and theme contribution.
-- `themes/hbuilderx-green-color-theme.json` defines workbench colors and syntax highlighting colors.
-- `.vscode/launch.json` provides local debugging configurations for the theme extension.
+## Preview
 
-## Packaging
+Workbench comparison (left to right: HBuilderX, HBuilderV with Modern UI on / off):
 
-After installing dependencies, generate the VSIX package with:
+![Workbench comparison](docs/workbench-comparison.png)
 
-```bash
-npm install
-npm run package
-```
+The same `index.uvue` across syntax colors (left to right: HBuilderX, HBuilderV before / after):
 
-Before publishing to the Visual Studio Marketplace, set your own `publisher` in `package.json` and finish the corresponding publishing configuration.
+![Syntax comparison](docs/uvue-comparison.png)
+
+## Compatibility
+
+- VS Code `^1.85.0`, including HBuilderV
+- HBuilderV: turning off `workbench.experimental.modernUI` is recommended (see Usage)
+- A few host-fixed styles (tab close button, status bar account item, title bar AI icon) are not controlled by theme color keys; current status and options are documented in `THEME_ISSUES.md`
+
+## Development
+
+- Local preview: open this project in HBuilderV / VS Code, press `F5` to launch the Extension Development Host, and select `HBuilderX Green`
+- Packaging: after `npm install`, run `npm run package`; the VSIX is written to `dist/`
+- Before publishing to the marketplace, set your own `publisher` in `package.json` and complete the publishing setup

@@ -15,17 +15,7 @@
 - 编辑区米色配深灰蓝正文，长时间书写更柔和
 - 统一绿色主调：按钮、活动栏选中项、文本超链接、活动标签底部指示线
 - 工作台框架近白：标题栏、状态栏与编辑区形成轻微层次
-- 语法高亮对齐 HBuilderX 绿柔：模板、脚本、CSS 取色一致（见下方对比）
-
-## 界面预览
-
-工作台对比（从左到右：HBuilderX 绿柔、HBuilderV Modern UI 开 / 关）：
-
-![工作台对比](docs/workbench-comparison.png)
-
-同一份 `index.uvue` 的语法配色对比（从左到右：HBuilderX 绿柔、HBuilderV 修改前 / 修改后）：
-
-![语法配色对比](docs/uvue-comparison.png)
+- 语法高亮对齐 HBuilderX 绿柔：模板、脚本、CSS 取色一致
 
 ## 兼容性
 

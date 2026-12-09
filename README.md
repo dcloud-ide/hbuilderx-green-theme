@@ -15,17 +15,7 @@ The HBuilderX "Green" light theme for VS Code / HBuilderV. Workbench colors and 
 - A beige editor with dark slate text for long, comfortable sessions
 - One green accent: buttons, the active activity bar item, text links, and the active tab's bottom indicator
 - A near-white workbench frame: title bar and status bar, layered subtly against the editor
-- Syntax highlighting matches the HBuilderX green theme across template, script, and CSS (see comparisons below)
-
-## Preview
-
-Workbench comparison (left to right: HBuilderX, HBuilderV with Modern UI on / off):
-
-![Workbench comparison](docs/workbench-comparison.png)
-
-The same `index.uvue` across syntax colors (left to right: HBuilderX, HBuilderV before / after):
-
-![Syntax comparison](docs/uvue-comparison.png)
+- Syntax highlighting matches the HBuilderX green theme across template, script, and CSS
 
 ## Compatibility
 

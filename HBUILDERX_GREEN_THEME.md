@@ -40,8 +40,6 @@ Windows 实测中，两次都选中了工作区里的 `HBuilderX Green`。开启
 | 状态栏空白 | `#FFFDF4` | `#FFFAE8` | `#FFFDF4` |
 | 普通编辑区 / 当前行 | `#FFFAE8` / `#E8DFC4` | `#FFFAE8` / `#E8DFC4` | `#FFFAE8` / `#E8DFC4` |
 
-[工作台截图对比](docs/workbench-comparison.png)
-
 本主题使用以下值。
 
 ```json
@@ -115,7 +113,7 @@ VS Code 官方后来把这套实现改成了标准颜色主题系统，在 `src/
 
 两端打开同一份 `index.uvue`，从原版截图的文字笔画取色，再核对 HBuilderV 中 Monaco 实际渲染的词元。`<template>` 的尖括号和标签名同为 `#2467C7`。CSS 的 `height: 100px` 中，属性名、数字、单位分别为 `#3C7A03`、`#D33682`、`#859900`。规则按 Vue 和 CSS 作用域匹配，其他语言沿用各自的语法颜色。
 
-图中保留了两端各自的字体、行高与编辑器装饰。原版的 `CRLF` 来自行尾符显示，Monaco 的蓝色括号来自括号对着色设置。[修改前后截图](docs/uvue-comparison.png)
+对比截图保留了两端各自的字体、行高与编辑器装饰。原版的 `CRLF` 来自行尾符显示，Monaco 的蓝色括号来自括号对着色设置。
 
 ## Markdown 语法 scope
 

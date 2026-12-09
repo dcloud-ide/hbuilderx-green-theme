@@ -4,5 +4,8 @@
 .hbuilderv/**
 node_modules/**
 *.map
+AGENTS.md
+HBUILDERX_GREEN_THEME.md
+THEME_ISSUES.md
 icons/hbuilder.ico
 icons/wizard_icon@2x.png

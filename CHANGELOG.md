@@ -1,5 +1,10 @@
 # 更新日志
 
+## 1.0.4 — 2026-12-09
+
+- 国际化：默认显示语言与 README 改为简体中文（无匹配语言兜底）；英文环境使用 package.nls.en.json 与 README.en.md
+- 打包：发布包排除开发文档（AGENTS.md、HBUILDERX_GREEN_THEME.md、THEME_ISSUES.md）
+
 ## 1.0.3 — 2026-12-09
 
 - 文档：README 移除界面预览对比图引用；发布包不再包含 docs/ 素材目录

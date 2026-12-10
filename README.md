@@ -1,30 +1,30 @@
-# HBuilderX Green Theme
+# HBuilderX Green Theme（HBuilderX 绿柔主题）
 
-English | [中文](README.zh-cn.md)
+[English](README.en.md) | 中文
 
-The HBuilderX "Green" light theme for VS Code / HBuilderV. Workbench colors and syntax highlighting are aligned with the built-in HBuilderX green theme: a beige editor, a green accent, and a near-white workbench frame.
+为 VS Code / HBuilderV 提供 HBuilderX 的「绿柔」浅色主题。界面颜色与语法高亮对齐 HBuilderX 内置绿柔主题：米色编辑区、绿色主调、近白工作台框架。
 
-## Usage
+## 使用方式
 
-- After installing, select `HBuilderX Green` in the color theme picker (run `Preferences: Color Theme` from the command palette)
-- In HBuilderV, turning off `workbench.experimental.modernUI` is recommended: with it off, the title bar is the soft near-white and active tabs use the green style; with it on, the title bar and status bar show the editor background instead, which does not match HBuilderX
-- Color-only theme: it changes no editor behavior or settings; disabling it immediately restores your previous colors
+- 安装后在颜色主题选择器中选择 `HBuilderX Green`（命令面板执行 `Preferences: Color Theme`）
+- HBuilderV 中建议关闭 `workbench.experimental.modernUI`：关闭后标题栏为近白、活动标签为绿柔样式；开启时标题栏和状态栏会透出编辑区底色，与 HBuilderX 观感不一致
+- 纯颜色主题，不修改任何编辑器行为与配置；禁用后立即恢复原有配色
 
-## Color Philosophy
+## 配色理念
 
-- A beige editor with dark slate text for long, comfortable sessions
-- One green accent: buttons, the active activity bar item, text links, and the active tab's bottom indicator
-- A near-white workbench frame: title bar and status bar, layered subtly against the editor
-- Syntax highlighting matches the HBuilderX green theme across template, script, and CSS
+- 编辑区米色配深灰蓝正文，长时间书写更柔和
+- 统一绿色主调：按钮、活动栏选中项、文本超链接、活动标签底部指示线
+- 工作台框架近白：标题栏、状态栏与编辑区形成轻微层次
+- 语法高亮对齐 HBuilderX 绿柔：模板、脚本、CSS 取色一致
 
-## Compatibility
+## 兼容性
 
-- VS Code `^1.85.0`, including HBuilderV
-- HBuilderV: turning off `workbench.experimental.modernUI` is recommended (see Usage)
-- A few host-fixed styles (tab close button, status bar account item, title bar AI icon) are not controlled by theme color keys; current status and options are documented in `THEME_ISSUES.md`
+- VS Code `^1.85.0`，含 HBuilderV
+- HBuilderV 建议关闭 `workbench.experimental.modernUI`（见「使用方式」）
+- 少数宿主固定样式（标签关闭按钮、状态栏账户区、标题栏 AI 图标等）不受主题颜色键控制，现状与可选方案见仓库 `THEME_ISSUES.md`
 
-## Development
+## 开发
 
-- Local preview: open this project in HBuilderV / VS Code, press `F5` to launch the Extension Development Host, and select `HBuilderX Green`
-- Packaging: after `npm install`, run `npm run package`; the VSIX is written to `dist/`
-- Before publishing to the marketplace, set your own `publisher` in `package.json` and complete the publishing setup
+- 本地预览：用 HBuilderV / VS Code 打开本项目，按 `F5` 启动 Extension Development Host，在其中选择 `HBuilderX Green`
+- 打包：安装依赖后执行 `npm run package`，VSIX 输出到 `dist/`
+- 发布到市场前，在 `package.json` 中设置自己的 `publisher` 并完成发布配置

@@ -6,8 +6,8 @@
 
 - `package.json`（插件元数据与主题贡献点）
 - `themes/hbuilderx-green-color-theme.json`（界面颜色与语法高亮）
-- `package.nls.json` / `package.nls.zh-cn.json`（manifest 本地化）
-- `README.md` / `README.zh-cn.md`
+- `package.nls.json`（默认中文）/ `package.nls.en.json`（英文）（manifest 本地化）
+- `README.md`（默认中文）/ `README.en.md`（英文）
 - 文档：`HBUILDERX_GREEN_THEME.md`（制作记录）、`THEME_ISSUES.md`（宿主侧问题记录）
 
 ## 禁止事项
